@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#081921">
+<title>靈嶼夜行誌 · 雙人封測</title>
+<link rel="icon" type="image/webp" href="https://lingyu-friends.lawth.chatgpt.site/art/ui/pet1.webp">
+<link rel="preload" as="image" href="https://lingyu-friends.lawth.chatgpt.site/art/rift/field.webp">
+<style>
+:root {
+ color-scheme:dark;
+ --ivory:#fff3cf;
+ --gold:#e6c284;
+ --pale:#aae6df;
+ --ink:#06141f;
+ --kai:"BiauKai","Kaiti TC","DFKai-SB","KaiTi","Noto Serif CJK HK","Songti TC",serif;
+}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+body{
+ font:16px/1.5 "PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+ background:var(--ink);color:var(--ivory);
+}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #94ffef;outline-offset:3px}
+body::before,.haze,.sparks{
+ content:"";position:fixed;inset:0;pointer-events:none
+}
+body::before{
+ background:#133249 url("https://lingyu-friends.lawth.chatgpt.site/art/rift/field.webp") center center/cover no-repeat;
+ filter:saturate(1.17) brightness(.83)
+}
+.haze{
+ background:
+  radial-gradient(ellipse 48% 31% at 30% 35%,#03162bc9,transparent 95%),
+  radial-gradient(ellipse 77% 87% at center,#00142312 30%,#03112069 77%,#020914da),
+  linear-gradient(180deg,#020c18b5,transparent 19%,transparent 83%,#031021ce)
+}
+.sparks{overflow:hidden}
+.sparks i{position:absolute;top:var(--y);left:var(--x);width:4px;height:4px;border-radius:50%;background:#fff6b9;box-shadow:0 0 6px 1px #ffe5a4,0 0 15px 4px #ff9b356e;animation:drift 6s ease-in-out infinite;animation-delay:var(--t)}
+.sparks i:nth-child(3n){background:#ccfff8;box-shadow:0 0 6px 1px #8bf8e9,0 0 13px 4px #00e8ff77;animation-duration:7s}
+@keyframes drift{0%{opacity:0;transform:translate(0,30px) scale(.6)}40%,66%{opacity:.96}100%{opacity:0;transform:translate(19px,-55px) scale(1.15)}}
+main{
+ min-height:100vh;min-height:100svh;position:relative;
+ display:grid;grid-template-columns:minmax(0,1.38fr) minmax(365px,1fr);align-items:center;justify-items:center;
+ column-gap:clamp(1rem,4vw,6rem);max-width:1390px;margin:auto;
+ padding:max(26px,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-right)) max(26px,env(safe-area-inset-bottom)) max(5vw,env(safe-area-inset-left))
+}
+.crest{width:100%;max-width:min(690px,86vh);text-align:center}
+h1{position:relative;filter:drop-shadow(0 3px 0 #16202c) drop-shadow(0 2px 10px #02101e)}
+h1 svg{display:block;width:100%}
+.realm{display:flex;align-items:center;justify-content:center;gap:.8em;margin-top:-.3em;color:#fff0bd;text-shadow:0 1px 3px #061019,0 1px 7px #010c1e,0 0 15px #05101e;font:700 clamp(16px,1.5vw,22px)/1.4 var(--kai);letter-spacing:.25em;padding-left:.25em}
+.realm span{position:relative;width:15%;max-width:110px;height:1px;background:linear-gradient(90deg,transparent,#ffcd7a)}
+.realm span::after{content:"";width:6px;aspect-ratio:1;position:absolute;right:0;top:0;transform:translateY(-45%) rotate(45deg);background:#174457;border:1px solid #f6d495}
+.realm span:last-child{transform:scaleX(-1)}
+.realm em{font-style:normal;color:#85f5e8;font-size:.8em}
+.party{position:relative;width:min(100%,50vh);aspect-ratio:1.5;margin:1.5vh auto 0;pointer-events:none}
+.party::before{
+ content:"";position:absolute;inset:auto 0 -4% 0;height:23%;
+ background:radial-gradient(ellipse,#000e16b8 20%,#00172099 36%,transparent 69%)
+}
+.party img{position:absolute;filter:drop-shadow(0 3px 2px #0009) drop-shadow(0 0 6px #fae8b840);animation:breath 4s ease-in-out infinite;transform-origin:50% 95%;height:auto}
+.party img:first-child{width:63%;left:3%;bottom:1%;scale:-1 1}
+.party img+img{width:34%;right:7%;bottom:2.5%;animation-delay:-1.7s}
+@keyframes breath{50%{transform:translateY(-.4%) scale(.996,1.012)}}
+.box{
+ position:relative;width:100%;max-width:442px;isolation:isolate;
+ background:linear-gradient(98deg,#060e16,#997145 6%,#f3d799 23%,#a9834b 46%,#edd499 70%,#875f35 95%,#121812);
+ padding:2px;
+ border:1px solid #191713;border-radius:12px;
+ box-shadow:0 0 0 2px #05111d,0 0 0 3px #c69b5dcc,0 15px 40px -4px #020812bf,0 2px 12px #050711c9;
+ margin-top:16px
+}
+.panel{
+ position:relative;z-index:0;overflow:visible;border-radius:10px;
+ background:
+  radial-gradient(ellipse 90% 85% at 50% -14%,#236274b8,transparent),
+  radial-gradient(ellipse 100% 75% at 50% 135%,#14617976,transparent),
+  linear-gradient(125deg,#102838,#081a29 55%,#12293a);
+ box-shadow:inset 0 0 0 3px #111e27,inset 0 0 0 4px #ad905e74,inset 0 0 22px #030c18;
+ padding:0 clamp(26px,3.2vw,44px) 26px
+}
+.wave{position:absolute;inset:auto 0 0 0;z-index:-1;width:100%;opacity:.14;border-radius:10px}
+.edge{position:absolute;width:49px;height:49px;color:#e6cb8f;z-index:1;pointer-events:none}
+.tl{top:1px;left:1px}.tr{top:1px;right:1px;scale:-1 1}.bl{bottom:1px;left:1px;scale:1 -1}.br{right:1px;bottom:1px;scale:-1 -1}
+h2{
+ display:flex;align-items:flex-end;justify-content:center;gap:8px;
+ font:700 clamp(24px,2vw,29px)/1.3 var(--kai);text-shadow:0 2px 2px #061322,0 0 7px #e8b5674d;
+ letter-spacing:.12em;color:#ffe0a0;
+ position:relative;z-index:2;margin:-12px 0 0
+}
+h2 span{white-space:nowrap;align-self:flex-end;padding:0 0 .13em .12em}
+h2::before,h2::after{
+ content:"";display:block;width:calc(50% - 2.65em);aspect-ratio:188/81;flex-shrink:1;
+ background:url("https://lingyu-friends.lawth.chatgpt.site/art/ui/u9.webp") 35.035% 8%/714.894% 933.334% no-repeat;
+ clip-path:polygon(0% 70%,4% 53%,10% 42%,16% 40%,22% 42%,29% 55%,34% 66%,39% 64%,47% 44%,54% 39%,63% 43%,65% 29%,69% 25%,65% 16%,74% 20%,74% 8%,81% 16%,77% 2%,86% 12%,89% 6%,89% 18%,95% 25%,95% 30%,100% 35%,99% 49%,92% 63%,85% 54%,88% 47%,83% 45%,80% 49%,79% 58%,83% 68%,79% 80%,92% 81%,95% 96%,66% 96%,60% 92%,52% 94%,54% 84%,49% 81%,46% 74%,39% 88%,31% 88%,26% 79%,21% 63%,19% 64%,21% 74%,16% 71%,12% 59%,7% 59%);
+}
+h2::after{transform:scaleX(-1)}
+.divider{height:14px;display:flex;align-items:center;justify-content:center;color:#f1c375;margin:1px -4% 22px;gap:9px}
+.divider::before,.divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#ecbd78)}
+.divider::after{transform:scaleX(-1)}
+.divider i{width:10px;height:10px;background:radial-gradient(ellipse at top left,#b5f8ff,#19788b 50%,#082437);border:1px solid #f1cf86;transform:rotate(45deg);box-shadow:0 0 0 2px #12212a,0 0 0 3px #c7975b85,0 0 12px #6acee277}
+.enter{
+ width:100%;min-height:55px;display:block;isolation:isolate;position:relative;border:none;
+ margin:24px 0 14px;color:#351d10;text-shadow:0 1px 1px #fff0aa;
+ background:linear-gradient(#ffefbb 2%,#be8d48 47%,#79552c 52%,#f9d482);
+ box-shadow:0 0 16px #c5894538;
+ font:700 23px/1.3 var(--kai);letter-spacing:.22em;padding:9px 0 9px .22em;
+ --cut:polygon(0 50%,13px 7px,24px 7px,29px 0,calc(100% - 29px) 0,calc(100% - 24px) 7px,calc(100% - 13px) 7px,100% 50%,calc(100% - 13px) calc(100% - 7px),calc(100% - 24px) calc(100% - 7px),calc(100% - 29px) 100%,29px 100%,24px calc(100% - 7px),13px calc(100% - 7px));
+ clip-path:var(--cut)
+}
+.enter:before,.enter:after{content:"";position:absolute;inset:2px;clip-path:var(--cut);background:#87502a;z-index:-1}
+.enter:after{inset:4px;background:linear-gradient(100deg,transparent 20%,#fff5bc8c,transparent 83%),linear-gradient(#ffe5a1,#f1c26f 54%,#e5ad5a 56%,#c68a3d);z-index:-1}
+.enter i{display:inline-block;vertical-align:middle;width:7px;aspect-ratio:1;background:#87451a;transform:rotate(45deg);box-shadow:0 0 0 2px #ebc170,0 0 0 3px #b26a28;margin:0 19px;translate:0 -1px}
+.enter:focus-visible,.enter:hover{filter:brightness(1.15)}
+.enter:active{transform:translateY(1px);filter:brightness(.96)}
+.note{color:#a6c8cf;font-size:14px;text-align:center;letter-spacing:.06em}
+@media(min-width:1500px){main{padding-inline:60px}}
+@media(max-width:810px) and (min-height:541px),(max-aspect-ratio:4/5){
+ main{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4svh,46px);align-items:center;padding:clamp(22px,5vh,45px) 6vw}
+ body::before{background-position:85% 50%}
+ .haze{background:radial-gradient(ellipse at 45% 36%,#01142887,transparent 60%),linear-gradient(#00132670 0%,#00132646 27%,#00142382 89%,#001421aa)}
+ .crest{max-width:min(91vw,54vh,520px)}
+ .box{margin-top:6px;max-width:425px}
+ .party{height:min(16svh,144px);width:auto;margin:1vh auto -1vh}
+ .realm{font-size:15px}
+ .panel{padding:0 clamp(18px,6vw,38px) 24px}
+ h2{font-size:23px;margin-top:-7px}
+ .divider{margin-bottom:19px}
+}
+@media(max-width:412px){
+ .panel{padding-inline:19px}h2{font-size:21px}
+ .field{min-height:51px}input{height:49px;font-size:16px;padding-left:10px}
+ label{font-size:15px;gap:5px;padding:0 9px}
+ .toggle{width:39px}
+ .enter i{margin:0 12px}.realm{font-size:14px}
+ .note{letter-spacing:0;font-size:13px}
+}
+@media(max-width:810px) and (max-height:659px){.party{display:none}main{gap:25px}}
+@media(max-height:540px) and (min-width:585px){
+ main{grid-template-columns:minmax(0,1fr) minmax(318px,1fr);column-gap:3.5vw;padding:12px max(3.7vw,env(safe-area-inset-right)) 12px max(3.7vw,env(safe-area-inset-left))}
+ .box{margin-top:12px;max-width:390px}
+ .crest{max-width:100%}
+ .realm{font-size:14px}
+ .party{width:min(84%,52vh);display:block}
+ .panel{padding:0 24px 17px}
+ h2{font-size:21px;margin:-8px 0 0}
+ .divider{margin-bottom:11px}
+ .field{min-height:46px}
+ .field+.field{margin-top:10px}
+ input{height:44px;font-size:16px}
+ .note{font-size:13px}
+ .enter{min-height:48px;font-size:20px;margin:15px 0 9px}
+ .status{margin:8px 0 0}
+ label{gap:6px;padding-inline:10px}
+}
+@media(max-width:584px) and (max-height:540px){
+ main{display:flex;flex-direction:column;padding:18px 6vw;gap:20px;justify-content:center}
+ .crest{width:min(68%,265px)}.party,.realm{display:none}
+ .box{margin-top:0;max-width:378px}
+ h2{font-size:20px;margin-top:-6px}
+ .panel{padding-bottom:14px}
+ .divider{margin-bottom:8px}
+ .enter{min-height:48px;margin:13px 0 9px}
+ .field+.field{margin-top:9px}
+}
+@media(max-width:350px){.edge{width:33px;height:33px}.panel{padding-inline:13px}.toggle{width:36px}label{padding-inline:7px}h2{margin-top:0;font-size:19px}.enter i{margin:0 7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sparks{display:none}}
+
+.gate{position:relative;text-align:center}
+.invite{margin:13px auto 24px;line-height:2;font:500 19px/1.94 var(--kai);color:#deefe7;letter-spacing:.055em}
+.enter{display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:22px;letter-spacing:.11em}
+.enter i{margin:0 1em}
+.gate:focus-within{outline:3px solid #8bfceb;outline-offset:4px}
+@media(max-width:425px),(max-height:480px){.enter{font-size:19px}.invite{font-size:17px;margin:12px auto}}
+@media(max-width:350px){.enter{font-size:18px}.invite{font-size:15px}.enter i{margin-inline:13px}}
+</style>
+</head>
+<body>
+<div aria-hidden="true" class="haze"></div>
+<div aria-hidden="true" class="sparks"></div>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+ <linearGradient id="gold" x1="0" x2="0" y1="0" y2="1">
+  <stop stop-color="#ffface"/><stop offset=".38" stop-color="#fff5d7"/>
+  <stop offset=".66" stop-color="#eed7a8"/><stop offset=".9" stop-color="#e7b56e"/><stop offset="1" stop-color="#fadf99"/>
+ </linearGradient>
+ <linearGradient id="rim" x2="1" y2="1"><stop stop-color="#fff1bd"/><stop offset=".34" stop-color="#e6ae61"/><stop offset="1" stop-color="#71582f"/></linearGradient>
+ <symbol id="corner" viewBox="0 0 60 60">
+  <g stroke="url(#rim)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M2 59V12Q2 2 12 2H59M6 50l3-6V21Q22 20 21 9H44L50 6" stroke-width="1.7"/>
+   <path d="M6 40Q28 36 26 19Q37 29 42 15Q29 24 26 14Q23 22 14 26Q22 26 14 35M15 14Q15 6 7 8Q6 15 15 14Z" fill="url(#rim)" stroke-width=".7"/>
+   <circle cx="15" cy="15" r="6" fill="#143d4a" stroke-width="1.8"/><circle cx="14" cy="14" r="2.3" fill="#80d6c7" stroke="none"/>
+  </g>
+ </symbol>
+</defs>
+</svg>
+<main>
+<section class="crest" aria-label="靈嶼夜行誌">
+<h1 aria-label="靈嶼夜行誌">
+<svg viewBox="0 0 656 172" aria-hidden="true">
+<g fill="url(#gold)" stroke="#865b2f" stroke-width="13" paint-order="stroke fill" stroke-linejoin="round">
+<path transform="translate(9 117) rotate(-4) skewX(-6) scale(0.119 -0.119)" d="M166 565 203 473C213 475 223 483 228 496C308 530 367 558 407 578L404 592C308 579 209 568 166 565ZM182 666 176 650C236 637 316 608 358 588C427 586 411 707 182 666ZM581 588 575 572C637 556 725 517 768 491C842 485 829 616 581 588ZM126 771 111 770C121 723 98 677 72 658C42 645 21 619 30 585C42 550 83 541 114 558C146 576 167 623 154 690H438V492H458C518 492 553 511 553 515V690H729C688 669 624 639 579 623L583 610C651 609 744 615 783 621C794 611 804 610 811 614L764 690H825C820 654 813 608 807 578L816 571C857 595 908 637 939 668C958 670 969 671 977 680L874 777L817 718H553V768H823C837 768 847 773 850 784C813 817 754 862 754 862L701 797H157L165 768H438V718H148C142 735 135 752 126 771ZM794 180 668 217C653 124 617 43 570 -11L582 -21C635 4 682 41 719 95C741 70 760 38 766 9C838 -40 904 86 735 120C743 133 750 146 756 160C777 159 789 168 794 180ZM355 174 233 218C211 118 160 37 100 -13L110 -24C177 0 237 39 282 101C307 73 330 35 336 1C412 -54 485 86 297 124L315 156C338 154 350 162 355 174ZM864 36 814 -31H552V220H869C883 220 894 225 896 236C875 254 847 275 827 290C852 294 878 305 879 311V427C895 430 907 437 912 443L826 508L787 466H735L648 501V273H660C694 273 731 291 731 299V311H795V310L743 249H110L119 220H440V-31H61L69 -60H928C942 -60 952 -55 954 -44C921 -11 864 36 864 36ZM795 437V340H731V437ZM529 437V340H460V437ZM460 298V311H529V287H543C570 287 612 303 613 310V430C627 432 638 439 642 444L560 505L521 466H465L378 501V273H390C424 273 460 291 460 298ZM261 437V340H190V437ZM190 291V311H261V284H274C300 284 342 300 343 307V430C358 432 369 439 373 444L291 505L253 466H194L108 501V266H120C154 266 190 284 190 291Z"/>
+<path transform="translate(146 119) rotate(-3) skewX(-6) scale(0.104 -0.104)" d="M694 138 685 130C756 83 837 0 865 -73C979 -132 1033 100 694 138ZM628 83 499 154C463 78 382 -20 294 -79L302 -91C420 -59 527 6 591 72C613 68 622 74 628 83ZM510 429 476 377H474L472 541H546L555 542L554 540C541 534 528 526 519 519L603 463L637 503H668C668 355 665 303 655 290C650 286 645 284 634 284L592 285C609 323 622 367 631 412C653 414 662 424 665 436L555 453C555 431 554 408 553 386ZM378 663 274 674V168H240V800C262 804 270 813 272 826L165 837V168H131V640C149 643 157 650 158 662L55 672V175C44 168 32 159 26 152L110 109L137 140H274V82H288C316 82 348 98 348 107V170L351 159H961C974 159 982 164 985 175C966 203 928 242 928 242L895 188L901 718C920 721 929 725 936 733L847 808L805 758H743L752 730H815L812 569H749L758 541H812L808 377H746L755 348H808L804 188H477L474 348H547H550C544 296 534 245 520 203L536 195C555 215 571 240 584 268C599 264 611 259 618 250C628 239 629 221 629 200C661 200 686 208 706 224C736 250 741 305 741 493C760 496 771 501 778 509L699 573L658 531H632L645 649H758C772 649 781 654 783 665C755 695 706 739 706 739L663 678H647L655 781C679 783 688 795 691 807L578 822L576 768L472 816L449 757L384 773L393 188H348V640C369 643 376 651 378 663ZM509 622 474 569H471L469 707C499 723 530 741 548 754C561 752 570 752 575 755C572 698 565 627 558 571C536 596 509 622 509 622Z"/>
+<path transform="translate(259 113) rotate(-2) skewX(-6) scale(0.124 -0.124)" d="M843 789 776 698H530C598 720 608 851 392 856L385 850C421 818 457 761 464 710C473 704 481 700 490 698H38L46 670H935C950 670 960 675 963 686C919 728 843 789 843 789ZM660 615 504 661C472 494 406 326 337 218L349 210C397 246 441 290 481 342C506 264 537 194 578 134C506 48 412 -25 294 -78L301 -90C438 -52 544 3 628 72C689 5 769 -47 876 -83C886 -22 914 16 970 34L972 45C864 66 774 97 700 141C786 236 840 350 876 475C901 477 911 481 918 492L810 590L745 525H591C601 548 611 571 620 595C643 594 656 603 660 615ZM623 194C569 240 526 296 496 361C512 383 527 406 541 430C575 394 612 344 624 301C646 288 667 287 682 296C665 260 645 227 623 194ZM751 497C740 447 725 398 706 352C699 389 657 433 555 454L578 497ZM323 418 263 440C298 485 331 535 360 590C383 588 396 595 401 607L252 667C202 507 114 351 32 256L44 246C90 273 134 307 175 345V-89H197C241 -89 290 -67 292 -59V399C310 402 320 409 323 418Z"/>
+<path transform="translate(398 109) rotate(-6) skewX(-6) scale(0.113 -0.113)" d="M262 846C220 765 128 640 42 561L51 550C170 603 286 685 357 753C380 748 390 754 396 764ZM440 748 448 719H912C925 719 936 724 939 735C898 773 829 827 829 827L769 748ZM273 644C225 538 121 373 17 266L27 256C80 286 131 322 179 360V-90H201C246 -90 295 -68 297 -59V420C315 423 324 430 328 439L286 454C320 488 351 521 376 551C400 547 410 553 415 563ZM384 517 392 489H681V67C681 53 674 47 656 47C627 47 478 56 478 56V43C546 33 575 19 597 2C617 -15 626 -45 629 -82C778 -72 801 -17 801 63V489H946C960 489 971 494 974 505C932 544 861 599 861 599L798 517Z"/>
+<path transform="translate(520 111) rotate(-2) skewX(-6) scale(0.122 -0.122)" d="M644 309 517 321V12C517 -54 532 -74 615 -74H692C819 -74 856 -50 856 -9C856 10 851 21 825 32L822 162H811C795 105 781 53 773 38C768 28 763 25 754 25C745 24 725 24 701 24H640C617 24 613 28 613 41V285C633 287 642 296 644 309ZM815 318 803 312C840 251 878 159 879 84C962 5 1050 192 815 318ZM613 378 603 370C652 321 697 239 699 169C786 97 869 296 613 378ZM120 829 112 824C142 792 174 738 183 692C286 624 378 818 120 829ZM307 453 264 396H67L75 368H362C375 368 385 373 387 384C357 413 307 453 307 453ZM307 583 264 526H67L75 497H362C375 497 385 502 387 513C357 542 307 583 307 583ZM181 -49V12H267V-46H284C319 -46 368 -24 369 -16V47C390 24 433 27 453 52C487 92 502 175 464 286H449C451 225 416 159 388 133C380 127 374 121 369 113V227C386 230 399 238 404 245L306 320L258 269H184L80 312V-81H95C138 -81 181 -59 181 -49ZM339 719 288 652H31L39 624H405C419 624 429 629 432 640H603V439H440L448 411H893C906 411 916 416 919 427C884 461 825 508 825 508L773 439H710V640H921C935 640 946 645 948 656C912 690 850 740 850 740L797 668H710V802C736 806 744 815 746 829L603 842V668H416L421 650C386 681 339 719 339 719ZM267 41H181V240H267Z"/>
+</g>
+<g fill="url(#gold)">
+ <path d="M3 144C136 141 375 123 639 128C473 133 340 134 159 145L223 140L127 150L145 147L67 154L98 148Z"/>
+ <path d="M323 142Q526 130 648 137L604 138L620 140L547 139L561 141Z"/>
+ <path d="M115 155Q218 141 307 141L209 148L240 145Z"/>
+</g>
+<g fill="#fff4be">
+ <path d="M365 4q0 18 16 20q-16 3-16 20q-1-18-16-20q15-2 16-20"/><circle cx="25" cy="153" r="2.8"/>
+ <path d="M465 129q0 13 10 14q-10 2-10 15q-1-13-10-15q9-2 10-14"/>
+</g>
+</svg>
+</h1>
+<div class="realm"><span></span>九龍靈市<em aria-hidden="true">◆</em>雙人封測<span></span></div>
+<div class="party" aria-hidden="true">
+ <img src="https://lingyu-friends.lawth.chatgpt.site/art/ui/hero.webp" alt="" draggable="false">
+ <img src="https://lingyu-friends.lawth.chatgpt.site/art/ui/pet1.webp" alt="" draggable="false">
+</div>
+</section>
+<section class="box" aria-labelledby="login-title">
+<div class="panel">
+<svg class="edge tl" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="edge tr" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="edge bl" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="edge br" aria-hidden="true"><use href="#corner"/></svg>
+<svg class="wave" viewBox="0 0 390 128" aria-hidden="true">
+ <defs>
+  <pattern id="waves" width="52" height="30" patternUnits="userSpaceOnUse">
+   <path d="M-26 30A26 26 0 0 1 26 30A26 26 0 0 1 78 30M-26 33A26 26 0 0 1 26 33A26 26 0 0 1 78 33M0 15A26 26 0 0 1 52 15M0 18A26 26 0 0 1 52 18" stroke="#9ddacf" fill="none"/>
+  </pattern>
+ </defs>
+ <path fill="url(#waves)" d="M0 5Q195 115 390 5V128H0Z"/>
+</svg>
+<h2 id="login-title"><span>相約同行</span></h2>
+<div aria-hidden="true" class="divider"><i></i></div>
+<div class="gate">
+<p class="invite">相約九龍靈市，結伴出海。<br>一起捉靈獸，闖過潮門。</p>
+<a class="enter" href="https://lingyu-friends.lawth.chatgpt.site/"><i aria-hidden="true"></i>進入雙人封測<i aria-hidden="true"></i></a>
+<p class="note">請在遊戲伺服器登入測試帳戶</p>
+</div>
+</div>
+</section>
+</main>
+<script>
+(()=>{
+ const sparks=document.querySelector('.sparks');
+ for(let i=0;i<22;i++){
+  const fleck=document.createElement('i');
+  fleck.style.cssText='--x:'+((i*47+7)%98)+'%;--y:'+((i*41+23)%94+3)+'%;--t:-'+(i*.37)+'s';
+  sparks.appendChild(fleck)
+ }
+})();
+</script>
+</body></html>
